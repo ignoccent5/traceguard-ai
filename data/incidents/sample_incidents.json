@@ -1,0 +1,30 @@
+[
+  {
+    "incident_id": "INC-101",
+    "service": "payments-api",
+    "severity": "SEV-1",
+    "raw_logs": "2026-12-25T14:02:11Z ERROR TimeoutError: DB connection pool exhausted after 200ms\n2026-12-25T14:02:12Z ERROR HTTP 503 Service Unavailable on POST /v1/charges\n2026-12-25T14:02:13Z WARN active_connections=5/5 queued_requests=42",
+    "config_snippet": "db:\n  pool_size: 5\n  timeout_ms: 200\n  retry_backoff: none\n  max_overflow: 0"
+  },
+  {
+    "incident_id": "INC-102",
+    "service": "orders-worker",
+    "severity": "SEV-2",
+    "raw_logs": "2026-12-25T14:15:04Z ERROR ValidationError: field 'currency' missing in event payload\n2026-12-25T14:15:05Z ERROR HTTP 422 Unprocessable Entity\n2026-12-25T14:15:06Z ERROR failed to process order_id=ord_99412",
+    "config_snippet": "api:\n  strict_schema: true\n  default_currency: null\n  dead_letter_queue: enabled"
+  },
+  {
+    "incident_id": "INC-103",
+    "service": "auth-gateway",
+    "severity": "SEV-1",
+    "raw_logs": "2026-12-25T14:28:19Z ERROR AccessDeniedException: sts:AssumeRole denied for service role\n2026-12-25T14:28:20Z ERROR HTTP 403 Forbidden on GET /v1/session\n2026-12-25T14:28:21Z FATAL token introspection failed",
+    "config_snippet": "iam:\n  role: auth-gateway-exec\n  session_duration_sec: 900\n  allowed_actions:\n    - \"sts:GetCallerIdentity\""
+  },
+  {
+    "incident_id": "INC-104",
+    "service": "inventory-sync",
+    "severity": "SEV-3",
+    "raw_logs": "2026-12-25T14:40:02Z ERROR UpstreamTimeout: warehouse-api did not respond within 1000ms\n2026-12-25T14:40:03Z ERROR HTTP 504 Gateway Timeout\n2026-12-25T14:40:04Z WARN retry attempt 3/3 failed without jitter",
+    "config_snippet": "http_client:\n  timeout_ms: 1000\n  retries: 3\n  retry_backoff: fixed\n  circuit_breaker: false"
+  }
+]
